@@ -19,7 +19,7 @@ but need to be demonstrated (and packaged for release).
 * Configure with multiple Slices and UPF instances.
 * Configure with multiple SD-Core Control Planes.
 * Configure with multiple sites under centralized control.
-* Configure secure login to using Keyclock
+* Configure with secure login using Keyclock
 (https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 
 ## Long-term Features
