@@ -15,7 +15,7 @@ Configuration options that OnRamp should be able to support,
 but need to be demonstrated (and packaged for release).
 
 * Configure with a second (and third) base station.
-* Configure other simulators (e.g., UERANSIM).
+* Configure with other simulators (e.g., UERANSIM).
 * Configure with multiple Slices and UPF instances.
 * Configure with multiple SD-Core Control Planes.
 * Configure with multiple sites under centralized control.
