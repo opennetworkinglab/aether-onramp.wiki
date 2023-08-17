@@ -5,10 +5,10 @@ High-level Roadmap for the Aether OnRamp project.
 Low-hanging fruit that worked at one time, and should be
 straightforward to add back in.
 
-* Add support for users sitting behind proxies.
-* Add support for multiple UPFs.
-* Add support for connecting to the UPF using SR-IOV.
-* Extend gNBsim to support iperf (and/or other user plane workload).
+* Support for users sitting behind proxies.
+* Support for multiple UPFs.
+* Support for connecting to the UPF using SR-IOV.
+* Extend gNBsim to run iperf (and/or other user plane workload).
 * Configure with example edge app (even just NGINX to demo local breakout).
 
 ## Medium-term Features
