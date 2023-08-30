@@ -16,10 +16,9 @@ straightforward to add back in.
 Configuration options that OnRamp should be able to support,
 but need to be demonstrated (and packaged for release).
 
+* Configure with SD-RAN, integrated with SD-Core.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
-* Configure with multiple SD-Core Control Planes.
-* Configure with multiple sites under centralized control.
 * Configure with secure login using Keyclock
 (https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 
@@ -27,7 +26,8 @@ but need to be demonstrated (and packaged for release).
 
 Towards the goal of an end-to-end software-defined 5G network.
 
-* Integrate SD-RAN into OnRamp.
+* Configure with multiple SD-Core Control Planes.
+* Configure with multiple sites under centralized control.
 * Extend RANSIM to support xApps development and testing.
 
 
