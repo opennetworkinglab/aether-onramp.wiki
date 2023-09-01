@@ -19,7 +19,7 @@ but need to be demonstrated (and packaged for release).
 * Configure with SD-RAN, integrated with 5GC.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
-* Configure with secure login using Keyclock
+* Configure with secure login using Keycloak
 (https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 * Configure with ElasticStack (collect and display logs).
 
