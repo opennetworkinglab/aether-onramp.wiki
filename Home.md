@@ -16,11 +16,12 @@ straightforward to add back in.
 Configuration options that OnRamp should be able to support,
 but need to be demonstrated (and packaged for release).
 
-* Configure with SD-RAN, integrated with SD-Core.
+* Configure with SD-RAN, integrated with 5GC.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
 * Configure with secure login using Keyclock
 (https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
+* Configure with ElasticStack (collect and display logs).
 
 ## Long-term Features
 
