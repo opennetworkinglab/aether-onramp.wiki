@@ -8,7 +8,7 @@ straightforward to add back in.
 * Support for users sitting behind proxies.
 * Support for multiple UPFs.
 * Support for connecting to the UPF using SR-IOV.
-* Extend gNBsim to run iperf (and/or other user plane workload).
+* Configure (and test) UPF to optimize throughput (https://github.com/omec-project/upf/blob/master/conf/upf.json)
 * Configure with example edge app (even just NGINX to demo local breakout).
 
 ## Medium-term Features
