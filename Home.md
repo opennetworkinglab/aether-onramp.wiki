@@ -6,9 +6,9 @@ Low-hanging fruit that worked at one time, and should be
 straightforward to add back in.
 
 * Support for users sitting behind proxies.
-* Support for multiple UPFs.
+* Support for multiple UPFs and slices.
 * Support for connecting to the UPF using SR-IOV.
-* Configure (and test) UPF to optimize throughput (https://github.com/omec-project/upf/blob/master/conf/upf.json)
+* Configure UPF to optimize throughput (https://github.com/omec-project/upf/blob/master/conf/upf.json)
 * Configure with example edge app (even just NGINX to demo local breakout).
 
 ## Medium-term Features
@@ -22,6 +22,7 @@ but need to be demonstrated (and packaged for release).
 * Configure with secure login using Keycloak
 (https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 * Configure with ElasticStack (collect and display logs).
+* Extend gNBsim to run iperf to test the user plane.
 
 ## Long-term Features
 
@@ -29,6 +30,7 @@ Towards the goal of an end-to-end software-defined 5G network.
 
 * Configure with multiple SD-Core Control Planes.
 * Configure with multiple sites under centralized control.
+* Configure with srsRAN.
 * Extend RANSIM to support xApps development and testing.
 
 
