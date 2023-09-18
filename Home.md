@@ -30,7 +30,10 @@ Towards the goal of an end-to-end software-defined 5G network.
 
 * Configure with multiple SD-Core Control Planes.
 * Configure with multiple sites under centralized control.
-* Configure with srsRAN.
-* Extend RANSIM to support xApps development and testing.
+* Expand RAN options
+  - srsRAN
+  - Rearchitected RANSIM
+  - 5G OAI with USRP 
+  - ...
 
 
