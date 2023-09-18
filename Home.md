@@ -33,7 +33,8 @@ Towards the goal of an end-to-end software-defined 5G network.
 * Expand RAN options
   - srsRAN
   - Rearchitected RANSIM
-  - 5G OAI with USRP 
+  - 5G OAI with USRP
+  - nFAPI Emulator 
   - ...
 
 
