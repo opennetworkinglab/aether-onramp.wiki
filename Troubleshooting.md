@@ -1,4 +1,4 @@
-General troubleshooting hints are included in the [Aether OnRamp Guide](https://docs.aetherproject.org/master/onramp/overview.html#), but some of the issues people report are due to local environment details that fall outside the assumed (known-to-work) parameters. This especially applies to local hardware choices. This page summarizes such issues and how they might be addressed.
+General troubleshooting hints are included in the [Aether OnRamp Guide](https://docs.aetherproject.org/master/onramp/overview.html#), but some of the issues people report are due to the specifics of either their local environment or the hardware they are using. This page summarizes such issues and how they might be addressed.
 
 # Frequency Bands / UEs / PLMNs
 
@@ -34,8 +34,8 @@ With Pixel phones, it is best to use PLMN 00101; SERCOMM is seeing issues with 3
 
 # NTP / GPS / SAS
 
-With NTP and GPS enabled, Setting > Sync_Settings > Sync_Mode should be set to TIME. 
-With NTP and GPS disabled, Setting > Sync_Settings > Sync_Mode should be set to FREE_RUNNING. 
+With NTP and GPS enabled, *Setting > Sync_Settings > Sync_Mode* should be set to TIME. 
+With NTP and GPS disabled, *Setting > Sync_Settings > Sync_Mode* should be set to FREE_RUNNING. 
 Note that enabling GPS implies setting up the antenna. To get started, it is easiest to disable SAS.
 
 # Default GW
@@ -54,17 +54,20 @@ making it safe to treat it as static.
 
 # Network Service on Ubuntu
 
-Ubuntu 22.04 may disable systemd.networkd and not have the netplan installed, which means Ansible is 
-unable to find the .network file. This results in a failed task in the Ansible playbook for the route 
+Ubuntu 22.04 may disable `systemd.networkd` and not have `netplan` installed, which means Ansible is 
+unable to find the `.network` file. This results in a failed task in the Ansible playbook for the route 
 role when installing 5gc.
  
 This may be most common on Ubuntu Desktop. (Aether is assuming Ubuntu Server.) One solution is to install 
-netplan with
- 
-$ sudo apt install netplan.io 
+`netplan` with
 
-and then manually add file /etc/systemd/network/05-netplan-eno1.network with content:
+``` 
+$ sudo apt install netplan.io
+``` 
 
+and then manually add file `/etc/systemd/network/05-netplan-eno1.network` with content:
+
+```
 [Match]
 Name=eno1
 
@@ -73,21 +76,27 @@ DHCP=yes
 IPForward=yes
 
 NM_CONTROLLED=no
+```
 
 Then execute
 
+```
 $ sudo systemctl restart systemd.networkd
+```
 
 That will help Aether find and edit network files. 
 
+```
 $ sudo systemctl enable systemd.networkd 
+```
 
 will enable the service if it’s not enabled by default.
 
-But it’s not clear this specific .network file is appropriate for all scenarios; 
+But it’s not clear this specific `.network` file is appropriate for all scenarios; 
 it might mess up something else. The following is alternative content for that file 
-(taken from a working system that had systemd.networkd installed by default):
+(taken from a working system that had `systemd.networkd` installed by default):
 
+```
 [Match]
 Name=eno1
 
@@ -98,18 +107,23 @@ LinkLocalAddressing=ipv6
 [DHCP]
 RouteMetric=100
 UseMTU=true
+```
 
-We might also consider changes to the netplan config file that would have generated the .network file in the first place. From the same working system as above:
+We might also consider changes to the `netplan` config file that would have generated the `.network` file in the first place. From the same working system as above:
 
+```
 $ ls /etc/netplan
 ./  ../  01-netcfg.yaml
 $ cat /etc/netplan/01-netcfg.yaml
+# This file describes the network interfaces available on your system
+# For more information, see netplan(5).
 network:
   version: 2
   renderer: networkd
   ethernets:
     eno1:
       dhcp4: yes
+```
 
 Bottomline: We need to understand the least intrusive solution, which may be challenging 
 if we end up mixing management directives between systemd.networkd and the Network Manager.
