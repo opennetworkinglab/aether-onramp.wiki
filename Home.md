@@ -5,9 +5,6 @@ High-level Roadmap for the Aether OnRamp project.
 Low-hanging fruit that worked at one time, and should be
 straightforward to add back in.
 
-* Support for users sitting behind proxies.
-* Support for multiple UPFs and slices.
-* Support for connecting to the UPF using SR-IOV.
 * Configure UPF to optimize throughput (https://github.com/omec-project/upf/blob/master/conf/upf.json)
 * Configure with example edge app (even just NGINX) to demo local breakout.
 
@@ -19,10 +16,9 @@ but need to be demonstrated (and packaged for release).
 * Configure with SD-RAN, integrated with 5GC.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
-* Configure with Monitoring Alerts
-(https://docs.aetherproject.org/master/amp/monitoring.html#adding-service-specific-alerts)
-* Configure with secure login using Keycloak
-(https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
+* Configure with SR-IOV enabled.
+* Configure with [Monitoring Alerts](https://docs.aetherproject.org/master/amp/monitoring.html#adding-service-specific-alerts).
+* Configure with secure login using[Keycloak](https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 * Configure with ElasticStack (collect and display logs).
 * Extend gNBsim to run iperf to test the user plane.
 
