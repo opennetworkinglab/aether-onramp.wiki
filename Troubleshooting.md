@@ -52,6 +52,21 @@ to the UPF. That server may or may not forward over-the-top packets from the gNB
 but that should not be a problem. This approach assumes the DHCP-provided address does not change, 
 making it safe to treat it as static.
 
+## AWS Settings
+
+When running gNBsim and SD-Core on separate servers, if summary.log reports "UEs Passed: 0, UEs Failed: 5",
+then it might be that AWS settings are interfering with user plane traffic. Digging deeper, when gnbsim.log
+shows PDU session establishment is successful but data packets are not transferred between gNBsim and the 
+SD-Core, then User Plane routing is the likely culprit. If you have verified the routes are installed correctly,
+then it may be the case that AWS has source/destination checking enabled. To disable source/destination checking:
+
+1. Open the Amazon EC2 console. 
+2. In the navigation pane, choose Instances.
+3. Select the instance (you will need to repeat for both the Ansible master and worker nodes).
+4. Choose Actions, Networking, Change source/destination check.
+5. For source/destination checking, select Stop.
+6. Click Save.
+
 ## Network Service on Ubuntu
 
 Ubuntu 22.04 may disable `systemd.networkd` and not have `netplan` installed, which means Ansible is 
