@@ -3,7 +3,7 @@ General troubleshooting hints are included in the [Aether OnRamp Guide](https://
 ## Frequency Bands / UEs / PLMNs
 
 The OnRamp guide recommends the MOSO CANOPY 5G INDOOR SMALL CELL (Model SCD5164), 
-which is also known as SERCOMM’s Bridgestone gNBs (SCE5164-B78/-B48/-B77).
+which is also known as the SERCOMM Bridgestone gNB (SCE5164-B78/-B48/-B77).
 The product [data sheet](https://opennetworking.org/wp-content/uploads/2022/10/SCE5164-Data-sheet.pdf) 
 implies support for multiple frequencies, including n78 and n48, but individual devices may be limited 
 to just one (e.g., n48, as shown below).
