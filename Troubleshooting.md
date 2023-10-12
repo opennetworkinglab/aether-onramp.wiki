@@ -8,6 +8,8 @@ The product [data sheet](https://opennetworking.org/wp-content/uploads/2022/10/S
 implies support for multiple frequencies, including n78 and n48, but individual devices may be limited 
 to just one (e.g., n48, as shown below).
 
+<img src="https://github.com/opennetworkinglab/aether-onramp/assets/5579659/1355e3b2-84fe-4221-95e6-ba461bcd100e" width="500" height="300">
+
 Not all UEs support all bands (n48 can be problematic), and even when they do, 
 there appear to be other limitations. For example, there is a limited set of UE’s 
 that support the CBRS PLMN (315010). The following list of UEs is believed to work:
