@@ -52,9 +52,9 @@ to the UPF. That server may or may not forward over-the-top packets from the gNB
 but that should not be a problem. This approach assumes the DHCP-provided address does not change, 
 making it safe to treat it as static.
 
-## AWS Settings
+## Source/Destination Checking on AWS
 
-When running gNBsim and SD-Core on separate servers, if summary.log reports "UEs Passed: 0, UEs Failed: 5",
+When running gNBsim and SD-Core on separate servers in AWS, if summary.log reports "UEs Passed: 0, UEs Failed: 5",
 then it might be that AWS settings are interfering with user plane traffic. Digging deeper, when gnbsim.log
 shows PDU session establishment is successful but data packets are not transferred between gNBsim and the 
 SD-Core, then User Plane routing is the likely culprit. If you have verified the routes are installed correctly,
