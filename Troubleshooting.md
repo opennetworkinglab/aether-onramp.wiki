@@ -147,7 +147,7 @@ if we end up mixing management directives between systemd.networkd and the Netwo
 
 ## Programming SIMs
 
-The recommended [SIM Card Writer](https://www.amazon.com/Secure-Programmer-Programable-Personalize-XCRFID/dp/B07H9CW3CV) 
+The recommended [SIM Card Writer](https://www.amazon.com/OYEITIMES-MCR3516-Programmer-Programmable-Personalize/dp/B089FJGDFG/ref=pd_bxgy_sccl_2/130-3803254-7437509?pd_rd_w=cs059&content-id=amzn1.sym.21b577c4-6435-4581-8b53-49da41e27328&pf_rd_p=21b577c4-6435-4581-8b53-49da41e27328&pf_rd_r=V2G7HYA7K36RFHX15S5S&pd_rd_wg=K3x4c&pd_rd_r=b1a34094-a29f-4dbb-9634-0b375bf1d7e2&pd_rd_i=B089FJGDFG&psc=1) 
 is for 4G, but can also be used for 5G (albeit without the full set of service options). It requires running the SIM App 
 on a Windows machine, with the following screenshot showing the key values that need to be filled in (in addition to the 
 IMSI, which is based on PLMN=00101). The KI and OPC fields should match the values in the SD-Core values override file. 
