@@ -50,9 +50,9 @@ the gNB’s diagnostic tool.
 The default gateway DHCP returns does not know how to route data packets to the UPF. To fix this, 
 modify the WAN settings to use a static IP, but with the DHCP-provided IP used as the static address. 
 Also set the default gateway to the IP address of your Aether server; it’s set up to know how to route 
-to the UPF. That server may or may not forward over-the-top packets from the gNB on to the Internet, 
-but that should not be a problem. This approach assumes the DHCP-provided address does not change, 
-making it safe to treat it as static.
+to the UPF. That server also needs to be configured to forward IP packets between the gNB and the Internet
+because the gNB needs to be able to reach NTP (and other) servers. This approach assumes the DHCP-provided 
+address does not change, making it safe to treat it as static.
 
 ## Source/Destination Checking on AWS
 
