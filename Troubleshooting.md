@@ -10,18 +10,16 @@ to just one (e.g., n48, as shown below).
 
 <img src="https://github.com/opennetworkinglab/aether-onramp/assets/5579659/1355e3b2-84fe-4221-95e6-ba461bcd100e" width="500" height="300">
 
-Not all UEs support all bands (n48 can be problematic), and even when they do, 
+Not all UEs support all bands, and even when they do, 
 there appear to be other limitations. For example, there is a limited set of UE’s 
-that support the CBRS PLMN (315010). The following list of UEs is believed to work:
-
-* Oneplus 9 (confirmed working for n48 with PLMN=00101)
-
-  https://www.amazon.com/OnePlus-Unlocked-Smartphone-Hasselblad-Wireless/dp/B08Y73NTXY/ref=asc_df_B08Y73NTXY?tag=bngsmtphsnus-20&linkCode=df0&hvadid=80333185841599&hvnetw=s&hvqmt=e&hvbmt=be&hvdev=c&hvlocint=&hvlocphy=&hvtargid=pla-4583932713213834&th=1
+that support the CBRS PLMN (315010). The following is the list of UEs that should
+work for n48, with the first being the only one confirmed to date:
 
 * Moto G 5G (confirmed working for n48 with PLMN=00101)
 
   https://www.amazon.com/Motorola-Unlocked-MPCamera-Harbor-163-94x74-98x8-39/dp/B0C2SP2L4K/ref=sr_1_4?crid=3VLS8K1QSI1IO&keywords=moto%2Bg%2B5g&qid=1694798399&sprefix=moto%2Bg%2B5g%2B%2Caps%2C129&sr=8-4&th=1
 
+* Oneplus 9 
 * Google Pixel 7 (see below)
 * Samsung Galaxy S22 Ultra
 * iPhone 13 with IOS 17
@@ -34,13 +32,29 @@ With another gNB model that uses n78, we have verified PLMN = 00101 works for th
 
 With Pixel phones, it is best to use PLMN 00101; SERCOMM is seeing issues with 315010.
 
-## NTP / GPS / SAS
+## Programming SIMs
+
+The recommended [OYEITIMES MCR3516 SIM Card Writer](https://www.amazon.com/OYEITIMES-MCR3516-Programmer-Programmable-Personalize/dp/B089FJGDFG) 
+is for 4G, but can also be used for 5G (albeit without the full set of service options). It requires running the SIM App 
+on a Windows machine, with the following screenshot showing the key values that need to be filled in (in addition to the 
+IMSI, which is based on PLMN=00101). The KI and OPC fields should match the values in the SD-Core values override file. 
+The other highlighted (green) fields are given arbitrary values; they would be meaningful if set by an operator to secure
+the SIM.
+
+![sim-card](https://github.com/opennetworkinglab/aether-onramp/assets/5579659/33e446ae-2a87-4cfd-8ea0-c43c22320a72)
+
+An alternative approach (not yet verified to work with Aether) is to follow the procedure outlined by the 
+[srsRAN project](https://docs.srsran.com/projects/project/en/latest/tutorials/source/cotsUE/source/index.html), 
+which includes: (1) an open source program (pysim) to program SIMs, and (2) a set of pre-configured (but 
+reprogrammable) SIM cards from Sysmocom.
+
+## gNB Configuration: NTP / GPS / SAS
 
 With NTP and GPS enabled, *Setting > Sync_Settings > Sync_Mode* should be set to TIME. 
 With NTP and GPS disabled, *Setting > Sync_Settings > Sync_Mode* should be set to FREE_RUNNING. 
 Note that enabling GPS implies setting up the antenna. To get started, it is easiest to disable SAS.
 
-## Default GW
+## gNB Configuration: Default GW
 
 When configuring the WAN (via the LAN), start with DHCP enabled. Note the IP address the gNB has 
 been assigned, and then after disconnecting from the LAN, connect to the GUI via this address. 
@@ -144,19 +158,3 @@ network:
 
 Bottomline: We need to understand the least intrusive solution, which may be challenging 
 if we end up mixing management directives between systemd.networkd and the Network Manager.
-
-## Programming SIMs
-
-The recommended [OYEITIMES MCR3516 SIM Card Writer](https://www.amazon.com/OYEITIMES-MCR3516-Programmer-Programmable-Personalize/dp/B089FJGDFG) 
-is for 4G, but can also be used for 5G (albeit without the full set of service options). It requires running the SIM App 
-on a Windows machine, with the following screenshot showing the key values that need to be filled in (in addition to the 
-IMSI, which is based on PLMN=00101). The KI and OPC fields should match the values in the SD-Core values override file. 
-The other highlighted (green) fields are given arbitrary values; they would be meaningful if set by an operator to secure
-the SIM.
-
-![sim-card](https://github.com/opennetworkinglab/aether-onramp/assets/5579659/33e446ae-2a87-4cfd-8ea0-c43c22320a72)
-
-An alternative is to follow the procedure outlined by the 
-[srsRAN project](https://docs.srsran.com/projects/project/en/latest/tutorials/source/cotsUE/source/index.html), 
-which includes: (1) an open source program (pysim) to program SIMs, and (2) a set of pre-configured (but 
-reprogrammable) SIM cards from Sysmocom. This process has been shown to work, but is not yet easily reproducible.
