@@ -38,7 +38,7 @@ The recommended [OYEITIMES MCR3516 SIM Card Writer](https://www.amazon.com/OYEIT
 is for 4G, but can also be used for 5G (albeit without the full set of service options). It requires running the SIM App 
 on a Windows machine, with the following screenshot showing the key values that need to be filled in (in addition to the 
 IMSI, which is based on PLMN=00101). The KI and OPC fields should match the values in the SD-Core values override file. 
-The other highlighted (green) fields are given arbitrary values; they would be meaningful if set by an operator to secure
+The other highlighted (green) fields can be given arbitrary values; they would be meaningful if set by an operator to secure
 the SIM.
 
 ![sim-card](https://github.com/opennetworkinglab/aether-onramp/assets/5579659/33e446ae-2a87-4cfd-8ea0-c43c22320a72)
