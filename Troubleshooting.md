@@ -15,9 +15,7 @@ there appear to be other limitations. For example, there is a limited set of UEâ
 that support the CBRS PLMN (315010). The following is the list of UEs that should
 work for n48, with the first being the only one confirmed to date:
 
-* Moto G 5G (confirmed working for n48 with PLMN=00101)
-
-  https://www.amazon.com/Motorola-Unlocked-MPCamera-Harbor-163-94x74-98x8-39/dp/B0C2SP2L4K/ref=sr_1_4?crid=3VLS8K1QSI1IO&keywords=moto%2Bg%2B5g&qid=1694798399&sprefix=moto%2Bg%2B5g%2B%2Caps%2C129&sr=8-4&th=1
+* [Moto G 5G](https://www.amazon.com/Motorola-Unlocked-MPCamera-Harbor-163-94x74-98x8-39/dp/B0C2SP2L4K/ref=sr_1_4?crid=3VLS8K1QSI1IO&keywords=moto%2Bg%2B5g&qid=1694798399&sprefix=moto%2Bg%2B5g%2B%2Caps%2C129&sr=8-4&th=1) (confirmed working for n48 with PLMN=00101)
 
 * Oneplus 9 
 * Google Pixel 7 (see below)
@@ -27,7 +25,7 @@ work for n48, with the first being the only one confirmed to date:
 
 With another gNB model that uses n78, we have verified PLMN = 00101 works for the following two Android Phones:
 
-* Google Pixel 4 (or newer) 
+* Google Pixel 4
 * Moto G 5G (same model as above)
 
 With Pixel phones, it is best to use PLMN 00101; SERCOMM is seeing issues with 315010.
