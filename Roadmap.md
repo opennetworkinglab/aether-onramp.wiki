@@ -1,34 +1,29 @@
 High-level Roadmap for the Aether OnRamp project.
 
-## Near-term Features
+## Near-term Tasks
 
-Low-hanging fruit that worked at one time, and should be
-straightforward to add back in.
-
-* Configure with UPF throughput optimizations.
-* Configure with example edge app (even just NGINX) to demo local breakout.
-
-## Medium-term Features
-
-Configuration options that OnRamp should be able to support,
-but need to be demonstrated (and packaged for release).
+Configuration options that OnRamp should be able to support
+(i.e., the feature has previously been demonstrated in other
+settings), but need to be demonstrated and packaged for release
+using OnRamp.
 
 * Configure with SD-RAN, integrated with 5GC.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
+* Configure with UPF throughput optimizations.
+* Configure with example edge app to demo local breakout.
 * Configure with SR-IOV enabled.
 * Configure with [Monitoring Alerts](https://docs.aetherproject.org/master/amp/monitoring.html#adding-service-specific-alerts).
 * Configure with secure login using [Keycloak](https://docs.aetherproject.org/master/developer/roc.html#securing-roc).
 * Configure with ElasticStack (collect and display logs).
-* Extend gNBsim to run iperf to test the user plane.
 
-## Long-term Features
+## Long-term Goals
 
 Towards the goal of an end-to-end software-defined 5G network.
 
 * Configure with multiple SD-Core Control Planes.
 * Configure with multiple sites under centralized control.
-* Expand RAN options
+* Expand RAN options, especially ones that utilize SD-RAN:
   - srsRAN
   - Rearchitected RANSIM
   - 5G OAI with USRP
