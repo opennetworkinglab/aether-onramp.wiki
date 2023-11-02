@@ -54,17 +54,38 @@ Note that enabling GPS implies setting up the antenna. To get started, it is eas
 
 ## gNB Configuration: Default GW
 
+The following assumes DHCP assigns an IP address to your gNB, but that the address is not likely 
+to change, making it safe to treat it as static. (The following also applies to a statically 
+assigned address, with the obvious adjustments.)
+
 When configuring the WAN (via the LAN), start with DHCP enabled. Note the IP address the gNB has 
 been assigned, and then after disconnecting from the LAN, connect to the GUI via this address. 
 You will be on the same L2 subnet as the Aether server, which you should be able to ping using 
 the gNB’s diagnostic tool.
 
-The default gateway DHCP returns does not know how to route data packets to the UPF. To fix this, 
+The default gateway DHCP returns does not know how to route packets to the UPF. To fix this, 
 modify the WAN settings to use a static IP, but with the DHCP-provided IP used as the static address. 
-Also set the default gateway to the IP address of your Aether server; it’s set up to know how to route 
-to the UPF. That server also needs to be configured to forward IP packets between the gNB and the Internet
-because the gNB needs to be able to reach NTP (and other) servers. This approach assumes the DHCP-provided 
-address does not change, making it safe to treat it as static.
+Also set the default gateway to the IP address of your Aether server; it is configured to route 
+GTP-tunneled packets to the UPF. 
+
+Your Aether server also needs to be configured to forward IP packets between the gNB and the Internet
+because the gNB needs to be able to reach NTP (and other) servers. For instructions on how to do that,
+see (for example) the following [guide](https://linuxconfig.org/how-to-turn-on-off-ip-forwarding-in-linux).
+Note that enabling IP forwarding is often not sufficient, due to how Kubernetes programs iptables. If you
+type
+
+```
+$ sudo iptables -L -v -n | grep FORWARD
+```
+
+and see the FORWARD chain is set to DROP, then you need to reset it to ACCEPT as follows:
+
+```
+$ sudo iptables -P FORWARD ACCEPT
+```
+
+You can verify that your server is successfully forwarding traffic by running the PING or TRACEROUTE
+diagnostic tool on the gNB.
 
 ## Source/Destination Checking on AWS
 
