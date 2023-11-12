@@ -46,17 +46,63 @@ An alternative approach (not yet verified to work with Aether) is to follow the 
 which includes: (1) an open source program (pysim) to program SIMs, and (2) a set of pre-configured (but 
 reprogrammable) SIM cards from Sysmocom.
 
-## gNB Configuration: NTP / GPS / SAS
+## Configuring MOSO CANOPY 5G INDOOR SMALL CELL
 
-With NTP and GPS enabled, *Setting > Sync_Settings > Sync_Mode* should be set to TIME. 
-With NTP and GPS disabled, *Setting > Sync_Settings > Sync_Mode* should be set to FREE_RUNNING. 
-Note that enabling GPS implies setting up the antenna. To get started, it is easiest to disable SAS.
+Most out-of-the-box settings are fine. If you've already changed
+some of them and want to start over, visit:
 
-## gNB Configuration: Default GW
+> *Support > Configuration > Factory Reset*
 
-The following assumes DHCP assigns an IP address to your gNB, but that the address is not likely 
-to change, making it safe to treat it as static. (The following also applies to a statically 
-assigned address, with the obvious adjustments.)
+You'll need to "Apply" and reboot.
+
+You need to make the following edits to the factory defaults.
+For each page, be sure to  "Apply" and just dismiss the pop-up 
+telling you to reboot. You only need to reboot once after all
+of the changes are made.
+
+*Settings > WAN*
+>   IPv4 Connection Type = Static<br>
+>   IP Address = Whatever DHCP assigns<br>
+>   Gateway = IP addr of Aether server<br>
+
+*Settings > 5GC*
+>   PLMN = 00101<br>
+>   AMF Address = IP addr of Aether server<br>
+
+*Settings > GPS*
+>   Enable GPS = 0<br>
+
+*Settings > NTP Server*
+>   Default is ok<br>
+
+*Settings > Sync Settings*
+>   Enable PTP = 0<br>
+>   Sync Mode = FREE_RUNNING<br>
+
+Note that the above assumes GPS and PTP are disabled, which is why
+*Setting > Sync_Settings > Sync_Mode* should be set to FREE_RUNNING.
+If you connect the GPS antenna and enable GPS, then 
+*Setting > Sync_Settings > Sync_Mode* should be set to TIME (this
+is the factory default).
+
+You may also want to verify the following configuration 
+parameters are all disabled (or set to 0):
+
+* *Settings > Initial SecGW Server*
+* *Settings > SecGW Server*
+* *Settings > TR09 Management > Initial HeMS Server*
+* *Settings > O1 Management*
+* *Settings > SAS*
+
+SAS eventually needs to enabled (and configured), but
+for limited/indoor settings, this step may come after
+an initial boot-up.
+
+## Default GW
+
+The above *Default GW* configuration setting assumes DHCP assigns an IP address to your gNB, 
+but that the address is not likely to change, making it safe to treat it as static.
+The following expands upon this.
 
 When configuring the WAN (via the LAN), start with DHCP enabled. Note the IP address the gNB has 
 been assigned, and then after disconnecting from the LAN, connect to the GUI via this address. 
