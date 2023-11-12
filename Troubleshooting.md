@@ -98,6 +98,13 @@ SAS eventually needs to enabled (and configured), but
 for limited/indoor settings, this step may come after
 an initial boot-up.
 
+When done with all the changes, select
+
+> *Support > Configuration > Reboot*
+
+Verify that your configuration changes were applied once the radio
+comes back up.
+
 ## Default GW
 
 The above *Default GW* configuration setting assumes DHCP assigns an IP address to your gNB, 
