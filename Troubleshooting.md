@@ -86,9 +86,9 @@ If you connect the GPS antenna and enable GPS, then
 *Setting > Sync_Settings > Sync_Mode* should be set to TIME (this
 is the factory default).
 
-Note that the above also assumes a DHCP-assigned IP address. See
-the next section for more information about of how to manage the 
-WAN settings.
+Note that the above also assumes a DHCP-assigned IP address and
+Gateway. See the next section for more information about of how
+to manage the WAN settings.
 
 You may also want to verify the following configuration 
 parameters are all disabled (or set to 0):
