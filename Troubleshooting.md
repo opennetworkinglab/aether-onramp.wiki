@@ -48,14 +48,15 @@ reprogrammable) SIM cards from Sysmocom.
 
 ## Configuring MOSO CANOPY 5G INDOOR SMALL CELL
 
-Most out-of-the-box settings are fine. If you've already changed
-some of them and want to start over, visit:
+We recommend the following recipe to get the MosoLab gNB running 
+the first time. Most out-of-the-box settings are fine. If you've 
+already changed some of them and want to start over, visit:
 
 > *Support > Configuration > Factory Reset*
 
 You'll need to "Apply" and reboot.
 
-You need to make the following edits to the factory defaults.
+Make the following edits to the factory defaults.
 For each page, be sure to  "Apply" and just dismiss the pop-up 
 telling you to reboot. You only need to reboot once after all
 of the changes are made.
@@ -85,6 +86,10 @@ If you connect the GPS antenna and enable GPS, then
 *Setting > Sync_Settings > Sync_Mode* should be set to TIME (this
 is the factory default).
 
+Note that the above also assumes a DHCP-assigned IP address. See
+the next section for more information about of how to manage the 
+WAN settings.
+
 You may also want to verify the following configuration 
 parameters are all disabled (or set to 0):
 
@@ -107,9 +112,9 @@ comes back up.
 
 ## Default GW
 
-The above *Default GW* configuration setting assumes DHCP assigns an IP address to your gNB, 
+The above *Gateway* configuration assumes DHCP assigns an IP address to your gNB, 
 but that the address is not likely to change, making it safe to treat it as static.
-The following expands upon this.
+The following elaborates on this.
 
 When configuring the WAN (via the LAN), start with DHCP enabled. Note the IP address the gNB has 
 been assigned, and then after disconnecting from the LAN, connect to the GUI via this address. 
