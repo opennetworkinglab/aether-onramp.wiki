@@ -34,12 +34,29 @@ With Pixel phones, it is best to use PLMN 00101; SERCOMM is seeing issues with 3
 
 The recommended [OYEITIMES MCR3516 SIM Card Writer](https://www.amazon.com/OYEITIMES-MCR3516-Programmer-Programmable-Personalize/dp/B089FJGDFG) 
 is for 4G, but can also be used for 5G (albeit without the full set of service options). It requires running the SIM App 
-on a Windows machine, with the following screenshot showing the key values that need to be filled in (in addition to the 
-IMSI, which is based on PLMN=00101). The KI and OPC fields should match the values in the SD-Core values override file. 
-The other highlighted (green) fields can be given arbitrary values; they would be meaningful if set by an operator to secure
-the SIM.
+on a Windows machine. After inserting a blank card, click the "Read Card" button at the top. This will fill many of the 
+fields with their initial/default values. The following describes what fields you need to modify, resulting in the set
+of final values shown in the following screenshot. When you are done modifying the SIM, click the "Write Card" button to
+write your changes to the card.
 
-![sim-card](https://github.com/opennetworkinglab/aether-onramp/assets/5579659/33e446ae-2a87-4cfd-8ea0-c43c22320a72)
+![sim-card-annotated](https://github.com/opennetworkinglab/aether-onramp/assets/5579659/97a82af1-687f-4d57-81c1-92dfed97e972)
+
+Many of the default settings are "good enough" to get started, but will eventually need to be changed
+if you plan to deploy a secure/production-ready network. For example, the green shaded boxes in the
+*Common Parameters* panel (e.g., PIN1, PUK1, PIN2, PUK2, ADM) are keys used to secure the SIM. The
+default settings will work, but will not protect the SIM from malicious actors.
+
+The most important edits you need to make are to the fields annotated in red. They need to match values 
+defined in the SD-Core values override file. This includes the 15-digit *IMSI*, *KI*, and the *OPC* fields. 
+The screenshot shows the 18-digit IMSI as being set as well, but we are using 15-digit IMSIs.
+The screenshot also shows the *GSM Parameters* being set (using the same values in the *LTE Parameters*
+panel), but this is not necessary since 5G uses only the LTE parameters (but there is no harm in setting them).
+
+The fields annotated in blue are pre-filled on the card. The *Type* and *ATR* fields should remain
+unchanged, but you may want to modify the *ICCID* field. This is a unique id assigned to each card;
+whatever value you provide should work.
+
+### Other Options
 
 An alternative approach (not yet verified to work with Aether) is to follow the procedure outlined by the 
 [srsRAN project](https://docs.srsran.com/projects/project/en/latest/tutorials/source/cotsUE/source/index.html), 
