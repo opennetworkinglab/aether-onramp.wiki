@@ -43,12 +43,12 @@ write your changes to the card.
 
 Many of the default settings are "good enough" to get started, but will eventually need to be changed
 if you plan to deploy a secure/production-ready network. For example, the green shaded boxes in the
-*Common Parameters* panel (e.g., PIN1, PUK1, PIN2, PUK2, ADM) are keys used to secure the SIM. The
+*Common Parameters* panel (e.g., *PIN1, PUK1, PIN2, PUK2, ADM*) are keys used to secure the SIM. The
 default settings will work, but will not protect the SIM from malicious actors.
 
 The most important edits you need to make are to the fields annotated in red. They need to match values 
-defined in the SD-Core values override file. This includes the 15-digit *IMSI*, *KI*, and the *OPC* fields. 
-The screenshot shows the 18-digit IMSI as being set as well, but we are using 15-digit IMSIs.
+defined in the SD-Core values override file. This includes the 15-digit *IMSI*, along with the *KI* and 
+*OPC* fields. The screenshot shows the 18-digit IMSI as being set as well, but we are using 15-digit IMSIs.
 The screenshot also shows the *GSM Parameters* being set (using the same values in the *LTE Parameters*
 panel), but this is not necessary since 5G uses only the LTE parameters (but there is no harm in setting them).
 
