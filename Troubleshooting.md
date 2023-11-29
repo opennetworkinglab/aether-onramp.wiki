@@ -1,5 +1,10 @@
 General troubleshooting hints are included in the [Aether OnRamp Guide](https://docs.aetherproject.org/master/onramp/overview.html#), but some of the issues people report are due to the specifics of either their local environment or the hardware they are using. This page summarizes such issues and how they might be addressed.
 
+## Known Issues
+
+1. AMP (specifically, ROC) does not cleanly uninstall/reinstall. The problem is being worked on,
+but until it is resolved, the only workaround is to do a fresh reinstall of Kubernetes.
+
 ## Frequency Bands / UEs / PLMNs
 
 The OnRamp guide recommends the MOSO CANOPY 5G INDOOR SMALL CELL (Model SCD5164), 
