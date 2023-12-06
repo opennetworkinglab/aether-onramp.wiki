@@ -59,7 +59,7 @@ panel), but this is not necessary since 5G uses only the LTE parameters (but the
 
 The fields annotated in blue are pre-filled on the card. The *Type* and *ATR* fields should remain
 unchanged, but you may want to modify the *ICCID* field. This is a unique id assigned to each card;
-whatever value you provide should work.
+whatever unique value(s) you assign to a set of SIM cards should work.
 
 ### Other Options
 
@@ -108,9 +108,9 @@ If you connect the GPS antenna and enable GPS, then
 *Setting > Sync_Settings > Sync_Mode* should be set to TIME (this
 is the factory default).
 
-Note that the above also assumes a DHCP-assigned IP address and
+Note that the above also works for DHCP-assigned IP address and
 Gateway. See the next section for more information about of how
-to manage the WAN settings.
+to manage the WAN settings in this case.
 
 You may also want to verify the following configuration 
 parameters are all disabled (or set to 0):
