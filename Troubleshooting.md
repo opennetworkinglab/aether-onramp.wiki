@@ -199,12 +199,10 @@ then it may be the case that AWS has source/destination checking enabled. To dis
 
 ## Network Service on Ubuntu
 
-Ubuntu 22.04 may disable `systemd.networkd` and not have `netplan` installed, which means Ansible is 
-unable to find the `.network` file. This results in a failed task in the Ansible playbook for the route 
-role when installing 5gc.
- 
-This may be most common on Ubuntu Desktop. (Aether is assuming Ubuntu Server.) One solution is to install 
-`netplan` with
+Aether assumes Ubuntu Server, in part because Ubuntu Desktop typically disables `systemd.networkd` and
+does not have `netplan` installed. This means Ansible is unable to find the `.network` file, which results 
+in a failed task in the Ansible playbook for the route role when installing 5gc. If Ubuntu Desktop is
+your only option, one workaround is to install `netplan` with
 
 ``` 
 $ sudo apt install netplan.io
@@ -254,7 +252,8 @@ RouteMetric=100
 UseMTU=true
 ```
 
-We might also consider changes to the `netplan` config file that would have generated the `.network` file in the first place. From the same working system as above:
+You might also consider changes to the `netplan` config file that would have generated 
+the `.network` file in the first place. From the same working system as above:
 
 ```
 $ ls /etc/netplan
@@ -270,6 +269,6 @@ network:
       dhcp4: yes
 ```
 
-Bottomline: We need to understand the least intrusive solution, which may be challenging 
-if we end up mixing management directives between systemd.networkd and the Network Manager.
+Bottomline: You need to identify the least intrusive solution, which may be challenging 
+if you end up mixing management directives between `systemd.networkd` and the Network Manager.
 The best approach is to start with Ubuntu Server in the first place.
