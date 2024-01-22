@@ -5,6 +5,10 @@ General troubleshooting hints are included in the [Aether OnRamp Guide](https://
 1. AMP (specifically, ROC) does not cleanly uninstall/reinstall. The problem is being worked on,
 but until it is resolved, the only workaround is to do a fresh reinstall of Kubernetes.
 
+2. gNBsim will sometimes report 4 of 5 UEs successfully connecting. This is likely a race
+condition (related to subscriber info being written to MongoDB) and is not indicative of
+an OnRamp config/install problem. The problem is being debugged.
+
 ## Frequency Bands / UEs / PLMNs
 
 The OnRamp guide recommends the MOSO CANOPY 5G INDOOR SMALL CELL (Model SCD5164), 
@@ -166,6 +170,13 @@ $ sudo iptables -P FORWARD ACCEPT
 
 You can verify that your server is successfully forwarding traffic by running the PING or TRACEROUTE
 diagnostic tool on the gNB.
+
+## MongoDB CrashLoopBackOff
+
+MongoDB not successfully starting (getting stuck in CrashLoopBackOff state) may be due to an older CPU 
+that does not support the AVX instruction required by MongoDB 5.0+. See the following post to the
+[MongoDB Developer Community](https://www.mongodb.com/community/forums/t/mongodb-community-5-0-12-illegal-instruction-core-dumped-ubuntu-20-04-5-lts/204332). If running on a VM (e.g., selecting `host` processor on Proxmox), keep in mind that you 
+may be assigned a problematic CPU.
 
 ## Source/Destination Checking on AWS
 
