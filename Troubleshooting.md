@@ -9,7 +9,7 @@ but until it is resolved, the only workaround is to do a fresh reinstall of Kube
 condition (related to subscriber info being written to MongoDB) and is not indicative of
 an OnRamp config/install problem. The problem is being debugged.
 
-3. When connecting multiple UEs to a physical gNB (e.g., five MotoG 5G phones to MosoLab femto cell),
+3. When connecting multiple UEs to a physical gNB (e.g., five moto g 5G phones to MOSO CANOPY),
 it has been reported that only four connect at a time. You have to turn one off to connect a new one. 
 There is currently no explanation.
 
