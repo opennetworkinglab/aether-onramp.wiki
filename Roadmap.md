@@ -1,13 +1,15 @@
 High-level Roadmap for the Aether OnRamp project.
 
+## Infrastructure Improvements
+
+* Migrate integration tests running on Jenkins to JJB and stored on GitHub.
+
 ## Near-term Tasks
 
-Configuration options that OnRamp should be able to support
-(i.e., the feature has previously been demonstrated in other
-settings), but need to be demonstrated and packaged for release
-using OnRamp.
+Configuration options that OnRamp should be able to support.
+These are feature previously been demonstrated in other settings,
+but they need to be packaged for release as OnRamp blueprints.
 
-* Configure with SD-RAN, integrated with 5GC.
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
 * Configure with UPF throughput optimizations.
