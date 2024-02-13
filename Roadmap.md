@@ -4,7 +4,7 @@ High-level Roadmap for the Aether OnRamp project.
 
 * Migrate integration tests running on Jenkins to JJB and stored on GitHub.
 
-## Near-term Tasks
+## Near-term Blueprints
 
 Configuration options that OnRamp should be able to support.
 These are feature previously been demonstrated in other settings,
