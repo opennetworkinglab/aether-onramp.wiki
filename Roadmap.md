@@ -7,8 +7,8 @@ High-level Roadmap for the Aether OnRamp project.
 ## Near-term Blueprints
 
 Configuration options that OnRamp should be able to support.
-These are feature previously been demonstrated in other settings,
-but they need to be packaged for release as OnRamp blueprints.
+These features have previously been demonstrated in other settings,
+but need to be packaged for release as OnRamp blueprints.
 
 * Configure with a second (and third) base station.
 * Configure with other simulators (e.g., UERANSIM).
