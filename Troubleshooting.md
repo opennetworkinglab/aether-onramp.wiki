@@ -6,8 +6,25 @@ General troubleshooting hints are included in the [Aether OnRamp Guide](https://
 but until it is resolved, the only workaround is to do a fresh reinstall of Kubernetes.
 
 2. gNBsim will sometimes report 4 of 5 UEs successfully connecting. This is likely a race
-condition (related to subscriber info being written to MongoDB) and is not indicative of
-an OnRamp config/install problem. The problem is being debugged.
+condition that has been fixed in a development version of the `webui` image, and is not 
+indicative of an OnRamp config/install problem. The following edit will work around the problem
+until a new version of SD-Core is released:
+
+```
+diff --git a/roles/core/templates/sdcore-5g-values.yaml b/roles/core/templates/sdcore-5g-values.yaml
+index 07ac4f7..c8cb8c0 100644
+--- a/roles/core/templates/sdcore-5g-values.yaml
++++ b/roles/core/templates/sdcore-5g-values.yaml
+@@ -17,8 +17,8 @@ omec-control-plane:
+   enable5G: true
+   images:
+     repository: "registry.opennetworking.org/docker.io/"
+-    #tags:
+-    #  amf: <amf image tag>
++    tags:
++      webui: gabearrobo/5gc-webui:0.0.1-dev
+     # refer to above Helm Chart to add other NF images
+```
 
 3. When connecting multiple UEs to a physical gNB (e.g., five moto g 5G phones to MOSO CANOPY),
 it has been reported that only four connect at a time. You have to turn one off to connect a new one. 
