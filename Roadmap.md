@@ -2,7 +2,11 @@ High-level Roadmap for the Aether OnRamp project.
 
 ## Infrastructure Improvements
 
-* Migrate integration tests running on Jenkins to JJB and stored on GitHub.
+General improvements to the DevOps tooling/infrastructure that 
+supports Aether.
+
+* Migrate integration tests to JJB and stored on GitHub.
+* Migrate CI jobs to GitHub Actions.
 
 ## Near-term Blueprints
 
