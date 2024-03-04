@@ -28,7 +28,7 @@ index 07ac4f7..c8cb8c0 100644
 
 3. When connecting multiple UEs to a physical gNB (e.g., five moto g 5G phones to MOSO CANOPY),
 it has been reported that only four connect at a time. You have to turn one off to connect a new one. 
-There is currently no explanation.
+This appears to be an issue with an old version of the gNB software that can be corrected with an update.
 
 ## Frequency Bands / UEs / PLMNs
 
