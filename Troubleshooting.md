@@ -1,3 +1,10 @@
+***
+
+# This page as moved to the [Aether Wiki](https://wiki.aetherproject.org/display/HOME/Troubleshooting)
+
+***
+
+
 General troubleshooting hints are included in the [Aether OnRamp Guide](https://docs.aetherproject.org/master/onramp/overview.html#), but some of the issues people report are due to the specifics of either their local environment or the hardware they are using. This page summarizes such issues and how they might be addressed.
 
 ## Known Issues
